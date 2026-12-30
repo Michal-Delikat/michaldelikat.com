@@ -232,10 +232,10 @@ site-footer {
         min-height: 2.75rem;
         margin-inline: auto;
         padding-block: var(--space-2);
-        padding-inline: var(--space-6);
-        background-color: var(--color-surface);
-        border: var(--border-width-thin) solid var(--color-border);
-        border-radius: var(--radius-full);
+        padding-inline: 0;
+        background-color: transparent;
+        border-color: transparent;
+        border-radius: 0;
     }
 
     .site-logo {
@@ -251,8 +251,13 @@ site-footer {
     }
 
     .hamburger {
-        width: 1.5rem;
-        height: 1.125rem;
+        width: 3.25rem;
+        height: 3.25rem;
+        padding-block: 1rem;
+        padding-inline: 0.875rem;
+        background-color: var(--color-surface);
+        border: var(--border-width-thin) solid var(--color-border);
+        border-radius: var(--radius-full);
     }
 
     .site-header.is-open .hamburger span:nth-child(1) {
@@ -265,8 +270,8 @@ site-footer {
 
     .site-header.is-scrolled .site-header__inner,
     .site-header.is-open .site-header__inner {
-        background-color: var(--color-surface);
-        border-color: var(--color-border);
+        background-color: transparent;
+        border-color: transparent;
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
     }
@@ -304,10 +309,18 @@ site-footer {
         margin-block-start: var(--space-2);
         margin-inline: auto;
         padding-block: var(--space-2);
-        padding-inline: var(--space-3);
-        background-color: var(--color-surface);
-        border-radius: var(--radius-full);
-        border: var(--border-width-thin) solid var(--color-border);
+        padding-inline: 0;
+        background-color: transparent;
+        border-color: transparent;
+        border-radius: 0;
+    }
+
+    .site-header.is-open .site-header__inner,
+    .site-header.is-scrolled .site-header__inner {
+        background-color: transparent;
+        border-color: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
     }
 
     .site-header__actions {
@@ -338,6 +351,11 @@ site-footer {
         grid-column: 2;
         align-items: center;
         justify-self: center;
+        min-height: 3rem;
+        padding-inline: var(--space-2);
+        background-color: var(--color-surface);
+        border: var(--border-width-thin) solid var(--color-border);
+        border-radius: var(--radius-full);
     }
 
     .nav-list {
