@@ -66,30 +66,9 @@ site-footer {
     color: var(--color-text);
 }
 
-.site-logo__mark--dark {
-    display: block;
-}
-
-.site-logo__mark--light {
-    display: none;
-}
-
-.site-header.is-open .site-logo__mark--light,
-.site-header.is-scrolled .site-logo__mark--light {
-    display: none;
-}
-
-.site-header.is-open .site-logo__mark--dark,
-.site-header.is-scrolled .site-logo__mark--dark {
-    display: block;
-}
-
-.site-header.is-open .site-header__inner,
-.site-header.is-scrolled .site-header__inner {
-    background-color: var(--color-surface);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    border: var(--border-width-thin) solid rgba(9, 66, 110, 0.08);
+.site-logo__img {
+    flex-shrink: 1;
+    max-height: 0.75rem;
 }
 
 .site-logo {
@@ -234,7 +213,7 @@ site-footer {
         padding-block: var(--space-2);
         padding-inline: 0;
         background-color: transparent;
-        border-color: transparent;
+        border: 0;
         border-radius: 0;
     }
 
@@ -242,12 +221,8 @@ site-footer {
         gap: var(--space-2);
     }
 
-    .site-logo__mark {
-        height: 1.75rem;
-    }
-
-    .site-logo__name {
-        font-size: var(--text-base);
+    .site-logo__img {
+        max-height: 0.6875rem;
     }
 
     .hamburger {
@@ -311,7 +286,7 @@ site-footer {
         padding-block: var(--space-2);
         padding-inline: 0;
         background-color: transparent;
-        border-color: transparent;
+        border: 0;
         border-radius: 0;
     }
 
@@ -330,20 +305,11 @@ site-footer {
     .site-logo {
         grid-column: 1;
         justify-self: start;
-        margin-inline-start: var(--space-2);
         color: var(--color-text);
     }
 
-    .site-logo__mark {
-        height: 2rem;
-    }
-
-    .site-logo__mark--light {
-        display: none;
-    }
-
-    .site-logo__mark--dark {
-        display: block;
+    .site-logo__img {
+        max-height: 0.75rem;
     }
 
     .site-nav {

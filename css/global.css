@@ -452,8 +452,17 @@ a:hover {
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
+    min-width: 0;
     padding: 0;
     color: inherit;
+}
+
+.site-logo__img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 0.75rem;
 }
 
 .site-logo__name {
