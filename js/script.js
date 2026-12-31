@@ -28,6 +28,7 @@ const HEADER_MARKUP = `
         <div class="site-header__actions">
             <nav class="site-nav" aria-label="Nawigacja główna">
                 <ul class="nav-list">
+                    <li><a class="nav-link" href="/#oferta">Oferta</a></li>
                     <li><a class="nav-link" href="/#realizacje">Realizacje</a></li>
                     <li><a class="nav-link" href="/#o-mnie">O mnie</a></li>
                 </ul>
@@ -41,6 +42,7 @@ const HEADER_MARKUP = `
         </div>
         <nav class="nav-mobile" id="menu-mobilne" aria-label="Nawigacja mobilna">
             <ul class="nav-list">
+                <li><a class="nav-link" href="/#oferta">Oferta</a></li>
                 <li><a class="nav-link" href="/#realizacje">Realizacje</a></li>
                 <li><a class="nav-link" href="/#o-mnie">O mnie</a></li>
             </ul>
@@ -287,76 +289,6 @@ if (contactForm) {
     initContactForm(contactForm);
 }
 
-function initOfertaVideo() {
-    const video = document.querySelector(".oferta-video");
-    if (!video) return;
-
-    const sources = [...video.querySelectorAll("source[data-src]")];
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let loaded = false;
-    let visible = false;
-
-    function canPlayVideo() {
-        return !motionQuery.matches;
-    }
-
-    function playVideo() {
-        const playPromise = video.play();
-        if (playPromise) playPromise.catch(() => {});
-    }
-
-    function loadVideo() {
-        if (loaded) return;
-        sources.forEach((source) => {
-            source.src = source.dataset.src;
-        });
-        video.load();
-        loaded = true;
-    }
-
-    function unloadVideo() {
-        if (!loaded) return;
-        video.pause();
-        sources.forEach((source) => source.removeAttribute("src"));
-        video.removeAttribute("src");
-        video.load();
-        loaded = false;
-    }
-
-    function syncVideo() {
-        if (canPlayVideo()) {
-            loadVideo();
-            if (visible) playVideo();
-        } else {
-            video.pause();
-            unloadVideo();
-        }
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            visible = entry.isIntersecting;
-            if (visible && canPlayVideo()) {
-                playVideo();
-            } else {
-                video.pause();
-            }
-        });
-    }, { threshold: 0.25 });
-
-    observer.observe(video);
-
-    if (motionQuery.addEventListener) {
-        motionQuery.addEventListener("change", syncVideo);
-    } else {
-        motionQuery.addListener(syncVideo);
-    }
-
-    syncVideo();
-}
-
 initViewportHeight();
 
 initCopyMail();
-
-initOfertaVideo();
